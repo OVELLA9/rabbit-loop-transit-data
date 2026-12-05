@@ -4,7 +4,7 @@ This repo holds the data files RL Transit downloads. They are published as GitHu
 
 | Release | Files | Used by | Built by | How often |
 |---|---|---|---|---|
-| `gtfs-data` | `manifest.json`, `snapshot.db`, `gtfs.zip` | The app's departure boards and stop search. `gtfs.zip` also feeds the journey planner graph. | A service on the Rabbit Loop server (`rabbit-loop-transit-gtfs`, source in [rabbit-loop-transit](https://github.com/OVELLA9/rabbit-loop-transit) `server/`) | Every 8 hours |
+| `gtfs-data` | `manifest.json`, `snapshot.db`, `gtfs.zip` | The app's departure boards and stop search. `gtfs.zip` also feeds the journey planner graph. | A service on the Rabbit Loop server (`rabbit-loop-transit-gtfs`, source in [rabbit-loop-transit](https://github.com/OVELLA9/rabbit-loop-transit) `server/`) | Checked every 3 hours; published only when the timetable has changed, plus once a day so it keeps covering the next 14 days |
 | `osm-data` | `western-australia-latest.osm.pbf` | The journey planner graph | The "Publish OSM Snapshot" workflow in rabbit-loop-transit | Weekly |
 | `otp-graph` | `graph.obj` | The journey planner (OpenTripPlanner) on the Rabbit Loop server | The "Build journey planner graph" workflow in this repo (`.github/workflows/build-graph.yml`) | Monday and Thursday, 3am Perth time |
 
@@ -21,4 +21,4 @@ Why this exists: until 5 October 2026 the server built the graph itself. That bu
 
 ## Cost
 
-This repo is public, so its workflow minutes are free. The 8-hourly timetable build stays on the server on purpose, because running it on GitHub from the private app repo used up the plan's minutes.
+This repo is public, so its workflow minutes are free. The timetable build stays on the server on purpose, because running it on GitHub from the private app repo used up the plan's minutes.
