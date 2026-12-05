@@ -4,7 +4,7 @@ This repo holds the data files RL Transit downloads. They are published as GitHu
 
 | Release | Files | Used by | Built by | How often |
 |---|---|---|---|---|
-| `gtfs-data` | `manifest.json`, `snapshot.db`, `gtfs.zip` | The app's departure boards and stop search. `gtfs.zip` also feeds the journey planner graph. | A service on the Rabbit Loop server (`rabbit-loop-transit-gtfs`, source in [rabbit-loop-transit](https://github.com/OVELLA9/rabbit-loop-transit) `server/`) | Checked every 3 hours; published only when the timetable has changed, plus once a day so it keeps covering the next 14 days |
+| `gtfs-data` | `manifest.json`, `snapshot.db`, `gtfs.zip` | The app's departure boards and stop search. `gtfs.zip` also feeds the journey planner graph. | A service on the Rabbit Loop server (`rabbit-loop-transit-gtfs`, source in [rabbit-loop-transit](https://github.com/OVELLA9/rabbit-loop-transit) `server/`) | Checked every 30 minutes; published only when the timetable has changed, plus once a day so it keeps covering the next 14 days |
 | `osm-data` | `western-australia-latest.osm.pbf` | The journey planner graph | The "Publish OSM Snapshot" workflow in rabbit-loop-transit | Weekly |
 | `otp-graph` | `graph.obj` | The journey planner (OpenTripPlanner) on the Rabbit Loop server | The "Build journey planner graph" workflow in this repo (`.github/workflows/build-graph.yml`) | Monday and Thursday, 3am Perth time |
 
